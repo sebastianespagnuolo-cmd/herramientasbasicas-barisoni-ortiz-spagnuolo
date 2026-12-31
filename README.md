@@ -1,25 +1,30 @@
-# Trabajo Final Integrador: Análisis de Siniestros Viales en CABA
+# Trabajo Final Integrador: Siniestros Viales en CABA
 
 * **Integrantes:** Barisoini, Roxana; Ortiz, Barbara; Spagnuolo, Sebastián
-* **Curso / Cohorte:** Herramientas Básicas para Análisis de Datos (UTN)
-* **Fuente de datos:** [Portal de Datos Abiertos de la Ciudad de Buenos Aires - Víctimas de Siniestros Viales (Hechos)](https://buenosaires.gob.ar)
+* **Curso:** Herramientas Básicas para Análisis de Datos (UTN)
+* **Fuente:** [Datos Abiertos GCBA](https://buenosaires.gob.ar)
 
-## 1. Objetivo y Preguntas de Investigación
-El presente trabajo analiza la siniestralidad vial en la Ciudad Autónoma de Buenos Aires (CABA) a partir de un dataset oficial compuesto por **65.818 registros y 21 variables**.
-* **Pregunta principal:** ¿Cómo evolucionaron los siniestros viales en CABA según la franja horaria, el tipo de vía y los vehículos involucrados, y qué comunas concentran la mayor cantidad de hechos?
-* **Subpregunta (KPI):** ¿Cuál es la proporción de siniestros según la gravedad de la lesión y qué modo de desplazamiento presenta la mayor cantidad de víctimas?
+## 1. Objetivo y Preguntas
+Este proyecto estudia los hechos viales en CABA sobre una base oficial de **65.818 filas y 21 variables**.
+* **Pregunta principal:** ¿Cómo variaron los siniestros según hora, tipo de vía y vehículos, y qué comunas concentran más casos?
+* **Subpregunta (KPI):** ¿Cuál es la distribución por gravedad de lesión y qué modo de traslado acumula más víctimas?
 
 ## 2. Estructura del Repositorio
-* [`/data/raw/`](./data/raw/): Dataset original descargado de la fuente oficial.
-* [`/notebooks/`](./notebooks/): Cuaderno de Python con la auditoría, limpieza de datos y análisis exploratorio visual.
-* [`/dashboard/`](./dashboard/): Archivo editable de Power BI con el tablero interactivo.
+* [`/data/raw/`](./data/raw/): Base cruda original (`siniestros_viales_hechos.csv`).
+* [`/data/processed/`](./data/processed/): Base depurada para visualización (`siniestros_limpio.csv`).
+* [`/notebooks/`](./notebooks/): Código en Python con auditoría, limpieza justificada y gráficos (`eda_siniestros.ipynb`).
+* [`/dashboard/`](./dashboard/): Tablero interactivo en Power BI (`dashboard_siniestros.pbix`).
 
-## 3. Proceso de Limpieza y Principales Hallazgos
-Durante el procesamiento en Python (`pandas`), se auditaron valores nulos, registros duplicados y valores atípicos. Se convirtieron las fechas y el total de víctimas a formatos numéricos y temporales válidos, se normalizaron las coordenadas geográficas y se estandarizaron las categorías de texto para evitar inconsistencias.
+## 3. Limpieza y Hallazgos Clave
+En Python (`pandas`) se filtraron **3.276 registros** (4,98%) por fechas inválidas (`NaT`) o sin víctimas válidas (`<= 0`), quedando **62.542 registros** limpios con coordenadas y categorías normalizadas.
 
-A partir del análisis exploratorio (`matplotlib` / `seaborn`) y el dashboard en Power BI, se destacan tres conclusiones clave:
-1. **Evolución anual:** Se registra una fuerte caída de hechos en 2020 producto de las restricciones de movilidad, seguida por una tendencia creciente hasta alcanzar los niveles previos.
-2. **Vulnerabilidad vial:** Los motociclistas representan el grupo con mayor cantidad de víctimas, seguidos por peatones y ciclistas.
-3. **Concentración horaria y geográfica:** La mayor frecuencia de siniestros ocurre durante las horas pico laborales (franja diurna y vespertina) y se concentra en las comunas de mayor flujo vehicular (Comunas 1, 14 y 15).
+Del análisis visual y el tablero surgen tres puntos principales:
+1. **Tendencia anual:** Caída marcada en 2020 por menor circulación, con recuperación progresiva en los años siguientes.
+2. **Grupos más afectados:** Los motociclistas lideran el total de víctimas, seguidos por peatones y ciclistas.
+3. **Picos horarios y zonas:** La mayor siniestralidad se da en horarios laborales (tarde) y en las Comunas 1, 14 y 15.
+
+## 4. Limitaciones y Próximos Pasos
+* **Limitaciones:** La base solo incluye hechos con heridos o fallecidos y contiene valores `SIN DATO` en algunas variables.
+* **Próximos pasos:** Incorporar datos de flujo vehicular por comuna, red de ciclovías y clima para estimar tasas de riesgo.
 
 ![Vista previa del Dashboard](./dashboard/Grafico.png)
